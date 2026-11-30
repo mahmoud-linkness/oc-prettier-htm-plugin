@@ -27,6 +27,7 @@ const cases = [
   { file: "markup-only.htm", hasFrontMatter: false, hasPhp: false },
   { file: "ini-with-braces.htm", hasFrontMatter: true, hasPhp: true },
   { file: "ini-array-keys.htm", hasFrontMatter: true, hasPhp: false },
+  { file: "php-comment-apostrophe.htm", hasFrontMatter: true, hasPhp: true },
 ];
 
 describe("Prettier October HTM plugin", () => {

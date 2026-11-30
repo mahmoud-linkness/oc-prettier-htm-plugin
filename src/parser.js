@@ -7,7 +7,7 @@ const twigParser = twigPlugin.default.parsers.twig;
 const phpPlugin = await import('@prettier/plugin-php');
 
 
-function maskQuotes(text) {
+function maskNoise(text) {
   let out = '';
   let i = 0;
   const n = text.length;
@@ -27,6 +27,16 @@ function maskQuotes(text) {
         if (ch === quote) break;
       }
       out += 'x'.repeat(i - start);
+    } else if (c === '#' || (c === '/' && text[i + 1] === '/')) {
+      const start = i;
+      while (i < n && text[i] !== '\n') i++;
+      out += 'x'.repeat(i - start);
+    } else if (c === '/' && text[i + 1] === '*') {
+      const start = i;
+      i += 2;
+      while (i < n && !(text[i] === '*' && text[i + 1] === '/')) i++;
+      i = Math.min(i + 2, n);
+      out += 'x'.repeat(i - start);
     } else {
       out += c;
       i++;
@@ -36,7 +46,7 @@ function maskQuotes(text) {
 }
 
 function findBoundary(text, stopRegex) {
-  const masked = maskQuotes(text);
+  const masked = maskNoise(text);
   const stopIdx = masked.search(stopRegex);
   const head = stopIdx === -1 ? masked : masked.slice(0, stopIdx);
   const matches = [...head.matchAll(/(^|\s)==(?=\s|<|\{|$)/g)];
