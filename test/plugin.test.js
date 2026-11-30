@@ -25,6 +25,7 @@ const cases = [
   { file: "with-php.htm", hasFrontMatter: true, hasPhp: true },
   { file: "without-php.htm", hasFrontMatter: true, hasPhp: false },
   { file: "markup-only.htm", hasFrontMatter: false, hasPhp: false },
+  { file: "ini-with-braces.htm", hasFrontMatter: true, hasPhp: true },
 ];
 
 describe("Prettier October HTM plugin", () => {

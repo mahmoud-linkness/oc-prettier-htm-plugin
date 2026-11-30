@@ -7,9 +7,38 @@ const twigParser = twigPlugin.default.parsers.twig;
 const phpPlugin = await import('@prettier/plugin-php');
 
 
+function maskQuotes(text) {
+  let out = '';
+  let i = 0;
+  const n = text.length;
+  while (i < n) {
+    const c = text[i];
+    if (c === '"' || c === "'") {
+      const quote = c;
+      const start = i;
+      i++;
+      while (i < n) {
+        const ch = text[i];
+        i++;
+        if (ch === '\\' && i < n) {
+          i++;
+          continue;
+        }
+        if (ch === quote) break;
+      }
+      out += 'x'.repeat(i - start);
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+}
+
 function findBoundary(text, stopRegex) {
-  const stopIdx = text.search(stopRegex);
-  const head = stopIdx === -1 ? text : text.slice(0, stopIdx);
+  const masked = maskQuotes(text);
+  const stopIdx = masked.search(stopRegex);
+  const head = stopIdx === -1 ? masked : masked.slice(0, stopIdx);
   const matches = [...head.matchAll(/(^|\s)==(?=\s|<|\{|$)/g)];
   if (matches.length === 0) {
     return null;
@@ -165,13 +194,8 @@ async function formatPhp(php, options) {
   if (!trimmed.startsWith('<?')) {
     return php;
   }
-  // @prettier/plugin-php only parses the full `<?php` open tag; October's
-  // short `<?` tag is left untouched otherwise, so swap it in and back out.
   const isShortTag = /^<\?(?!php\b|=)/i.test(trimmed);
   const tagged = isShortTag ? trimmed.replace(/^<\?/, '<?php') : trimmed;
-  // A reflowed section can have code right after the open tag on the same
-  // line; the php plugin keeps that as-is instead of breaking it onto its
-  // own line, so force the break ourselves before formatting.
   const input = tagged.replace(/^<\?php[ \t]*(?!\n)/, '<?php\n');
   try {
     const out = await prettier.format(input, {

@@ -1,0 +1,14 @@
+url = "/blog/:slug"
+layout = "default"
+
+[blogPost]
+slug = "{{ :slug }}"
+categoryPage = "blog"
+==
+<?
+function onInit()
+{
+  $x = 1;
+}
+==
+<div>{{ post.title }}</div>
