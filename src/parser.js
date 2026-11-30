@@ -149,7 +149,7 @@ function tokenizeIni(text) {
       continue;
     }
     let key = '';
-    while (i < n && /[A-Za-z0-9_.-]/.test(text[i])) {
+    while (i < n && /[A-Za-z0-9_.\[\]-]/.test(text[i])) {
       key += text[i];
       i++;
     }
