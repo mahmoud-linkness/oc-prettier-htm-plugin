@@ -1,5 +1,5 @@
 {
-  "name": "oc-prettier-htm-plugin",
+  "name": "@linkness/oc-prettier-htm-plugin",
   "version": "0.4.0",
   "description": "Prettier plugin to format October CMS .htm templates (INI/PHP front matter + Twig markup) on top of @zackad/prettier-plugin-twig.",
   "author": "Mahmoud <mahmoud@linkness.com>",
@@ -32,10 +32,10 @@
     "prettier": "^3.0.0"
   },
   "dependencies": {
-    "@prettier/plugin-php": "^0.26.0"
+    "@prettier/plugin-php": "^0.26.0",
+    "@zackad/prettier-plugin-twig": "^0.18.0"
   },
   "devDependencies": {
-    "@zackad/prettier-plugin-twig": "^0.18.0",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.29.1",
